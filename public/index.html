@@ -307,7 +307,7 @@ form input:focus,form textarea:focus{outline:2px solid var(--blue);border-color:
         <label>Numărul comenzii *</label><input name="order" required placeholder="ex. AD-20261207-001" autocomplete="off">
         <label>Nume și prenume *</label><input name="nume" required autocomplete="name">
         <label>Telefonul folosit la comandă *</label><input name="tel" required inputmode="tel" autocomplete="tel">
-        <label>Email (opțional)</label><input name="email" type="email" autocomplete="email">
+        <label>Email (îți trimitem confirmarea pe email)</label><input name="email" type="email" autocomplete="email">
         <label class="radio" style="margin-top:14px"><input type="checkbox" name="toate" checked> Returnez <b>toate</b> produsele din comandă</label>
         <div id="rtProd" hidden><label>Ce produse returnezi? *</label><textarea name="produse" rows="2" placeholder="numele produselor și cantitatea"></textarea></div>
         <label>Motivul (opțional, nu este obligatoriu)</label><textarea name="motiv" rows="2"></textarea>
@@ -609,7 +609,7 @@ $("#toCheckout").onclick = () => {
     <h2>Finalizează comanda</h2><p style="color:var(--muted);margin-top:0">Te sunăm să confirmăm comanda înainte de expediere.</p>
     <form id="order">
       <div class="g2"><div><label>Nume și prenume *</label><input name="nume" required autocomplete="name"></div><div><label>Telefon *</label><input name="tel" type="tel" required autocomplete="tel"></div></div>
-      <label>Email</label><input name="email" type="email" autocomplete="email">
+      <label>Email (primești confirmarea comenzii)</label><input name="email" type="email" autocomplete="email">
       <label>Adresa de livrare *</label><input name="adresa" required autocomplete="street-address">
       <div class="g2"><div><label>Localitate *</label><input name="oras" required></div><div><label>Județ *</label><input name="judet" required></div></div>
       <label>Plata</label>

@@ -1,4 +1,5 @@
 import { json, fail, db, loadProducts, isAdmin, denied } from "../_lib.js";
+import { mailCustomer } from "../_mail.js";
 
 // Comenzile trimise din coșul magazinului.
 // POST /api/orders  – public: salvează comanda (prețurile se recalculează pe server) și trimite email, dacă e configurat
@@ -67,6 +68,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
       const send = env.MAILER.fetch("https://mailer/send", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ subject: `Comandă nouă ${id} – ${c.nume} – ${o.total === null ? lei(subtotal) + " + livrare" : lei(o.total)}`, text: orderText(o), replyTo: c.email || "" }) }).catch(() => {});
       waitUntil ? waitUntil(send) : await send;
     }
+    const conf = mailCustomer(env, { to: c.email, name: c.nume, subject: `Am primit comanda ta ${id} – ArtDeco`,
+      intro: `Bună ziua, ${c.nume}! Îți mulțumim pentru comandă. Te sunăm în curând la ${c.tel} ca să confirmăm comanda și livrarea. Dacă vrei să renunți la produse, ai 14 zile de la primire: www.art-deco.ro/#retragere`, text: orderText(o) });
+    waitUntil ? waitUntil(conf) : await conf;
     return json({ ok: true, id, text: orderText(o) }, 201);
   } catch (e) { return fail(e); }
 }

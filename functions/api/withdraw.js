@@ -1,4 +1,5 @@
 import { json, fail, db, isAdmin, denied } from "../_lib.js";
+import { mailCustomer } from "../_mail.js";
 
 // Retragerea din contract (OUG 34/2014, OUG 18/2026 – „butonul de retragere”).
 // POST /api/withdraw – public: înregistrează declarația de retragere și anunță magazinul pe email
@@ -56,9 +57,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
     const text = withdrawalText(w);
     if (env.MAILER) {
       const send = env.MAILER.fetch("https://mailer/send", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ subject: `Retragere din contract ${w.id} – comanda ${w.order} – ${w.nume}`, text, replyTo: w.email || "", customer: w.email || "" }) }).catch(() => {});
+        body: JSON.stringify({ subject: `Retragere din contract ${w.id} – comanda ${w.order} – ${w.nume}`, text, replyTo: w.email || "" }) }).catch(() => {});
       waitUntil ? waitUntil(send) : await send;
     }
+    const conf = mailCustomer(env, { to: w.email, name: w.nume, subject: `Confirmare retragere din contract ${w.id} – ArtDeco`,
+      intro: `Bună ziua, ${w.nume}! Confirmăm că am înregistrat declarația ta de retragere din contract. Te contactăm în curând pentru predarea coletului; banii îți sunt returnați în cel mult 14 zile de la data declarației.`, text });
+    waitUntil ? waitUntil(conf) : await conf;
     return json({ ok: true, id: w.id, created: w.created, text }, 201);
   } catch (e) { return fail(e); }
 }
