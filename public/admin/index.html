@@ -127,6 +127,7 @@ textarea{resize:vertical}
     <!-- COMENZI -->
     <div id="ordView" style="display:none">
       <div class="bar"><h2>Comenzi</h2><select id="ordF"><option value="">Toate</option><option>nouă</option><option>confirmată</option><option>expediată</option><option>finalizată</option><option>anulată</option></select><button class="btn light sm" id="ordBack">← Înapoi la produse</button></div>
+      <div id="rtList"></div>
       <div class="list" id="ordList"></div>
     </div>
 
@@ -431,6 +432,13 @@ async function loadOrders(){
   try { orders = await api("/api/orders"); const n = orders.filter(o => o.status === "nouă").length; $("#ordN").textContent = n; $("#ordN").style.display = n ? "inline-block" : "none"; }
   catch(e) { orders = []; }
 }
+let withdrawals = [];
+async function loadWithdrawals(){ try { withdrawals = await api("/api/withdraw"); } catch(e) { withdrawals = []; } }
+function renderWithdrawals(){
+  $("#rtList").innerHTML = withdrawals.length ? `<div class="card" style="padding:14px 16px;margin-bottom:14px;border-left:5px solid #E8711A"><b>↩️ Declarații de retragere (retur): ${withdrawals.length}</b>${withdrawals.map(w => `
+    <div style="border-top:1px solid #eee;margin-top:10px;padding-top:10px;font-size:14px"><b>${esc(w.id)}</b> · ${new Date(w.created).toLocaleString("ro-RO")} · comanda <b>${esc(w.order)}</b>${w.orderFound ? "" : ' <span style="color:#C62828">(de verificat)</span>'}<br>
+    ${esc(w.nume)} · <a href="tel:${esc(w.tel)}">${esc(w.tel)}</a>${w.email ? " · " + esc(w.email) : ""}<br>Produse: ${esc(w.produse)}${w.motiv ? "<br>Motiv: " + esc(w.motiv) : ""}</div>`).join("")}</div>` : "";
+}
 function renderOrders(){
   const f = $("#ordF").value; const list = orders.filter(o => !f || o.status === f);
   $("#ordList").innerHTML = list.length ? list.map(o => `
@@ -444,6 +452,7 @@ function renderOrders(){
       <div style="margin-top:8px;font-size:14px"><b>${esc(o.customer.nume)}</b> · <a href="tel:${esc(o.customer.tel)}">${esc(o.customer.tel)}</a>${o.customer.email ? " · " + esc(o.customer.email) : ""}<br>
         <span style="color:var(--muted)">${esc(o.customer.adresa)}, ${esc(o.customer.oras)}, jud. ${esc(o.customer.judet)} · ${esc(o.payment)}</span></div>
       <ul style="margin:8px 0;padding-left:18px;font-size:14px">${o.items.map(i => `<li>${esc(i.name)} × ${i.qty} = ${lei(i.price*i.qty)}${i.sold?" <i>(la comandă)</i>":""}</li>`).join("")}</ul>
+      ${o.withdrawal ? `<div style="font-size:13px;background:#FFE9D6;border-radius:8px;padding:6px 10px;margin-bottom:6px"><b>↩️ Clientul a cerut retragerea:</b> ${esc(o.withdrawal)}</div>` : ""}
       ${o.customer.obs ? `<div style="font-size:13px;background:#FFF8E1;border-radius:8px;padding:6px 10px">Observații: ${esc(o.customer.obs)}</div>` : ""}
       <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
         <label style="margin:0">Stare:</label>
@@ -452,7 +461,7 @@ function renderOrders(){
       </div>
     </div>`).join("") : `<div class="card empty">${orders.length ? "Nicio comandă cu această stare." : "Nu ai încă nicio comandă."}</div>`;
 }
-$("#ordBtn").onclick = async () => { $("#listView").style.display="none"; $("#ordView").style.display="block"; window.scrollTo(0,0); await loadOrders(); renderOrders(); };
+$("#ordBtn").onclick = async () => { $("#listView").style.display="none"; $("#ordView").style.display="block"; window.scrollTo(0,0); await Promise.all([loadOrders(), loadWithdrawals()]); renderWithdrawals(); renderOrders(); };
 $("#ordBack").onclick = () => showList();
 $("#ordF").onchange = renderOrders;
 $("#ordList").onchange = async e => {

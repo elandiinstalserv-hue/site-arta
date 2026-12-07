@@ -129,6 +129,7 @@ footer h4{color:#fff;margin:0 0 12px;font-size:15px}
 footer a{color:#cfcfd4;text-decoration:none;display:block;margin:4px 0;font-size:14px}
 footer a:hover{color:#fff}
 footer small{display:block;margin-top:28px;color:#8c8c92}
+.anpc .sal{width:250px;height:50px;box-sizing:border-box;display:flex!important;align-items:center;gap:8px;line-height:1.15}.anpc .sal small{background:#133672;color:#fff;border-radius:5px;padding:4px 6px;font-size:11px}
 .anpc a{display:inline-block;background:#fff;color:#133672;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;margin:4px 6px 0 0}
 
 /* ===== overlays ===== */
@@ -290,7 +291,30 @@ form input:focus,form textarea:focus{outline:2px solid var(--blue);border-color:
       <div class="two-col" style="align-items:start;grid-template-columns:repeat(3,1fr)">
         <div><h3 style="color:var(--blue);margin-bottom:6px">Livrare</h3><p style="color:var(--muted);margin:0">Expediem prin curier în toată România, în 1–3 zile lucrătoare de la confirmarea comenzii. Comanda minimă: <b class="js-min">100 lei</b>. Livrare cu plata ramburs: <b class="js-cod">25 lei</b>. <a href="#" data-legal="livrare">Detalii</a></p></div>
         <div><h3 style="color:var(--blue);margin-bottom:6px">Plată</h3><p style="color:var(--muted);margin:0">Plătești ramburs, la curier, sau prin transfer bancar. După ce trimiți comanda, te sunăm să o confirmăm.</p></div>
-        <div><h3 style="color:var(--blue);margin-bottom:6px">Retur</h3><p style="color:var(--muted);margin:0">Poți returna produsul în 14 zile de la primire, fără să spui motivul, și îți returnăm banii în cel mult 14 zile. Lucrările personalizate, făcute după indicațiile tale, nu se pot returna. <a href="#" data-legal="retur">Detalii</a></p></div>
+        <div><h3 style="color:var(--blue);margin-bottom:6px">Retur</h3><p style="color:var(--muted);margin:0">Poți returna produsul în 14 zile de la primire, fără să spui motivul, și îți returnăm banii în cel mult 14 zile. Lucrările personalizate, făcute după indicațiile tale, nu se pot returna. <a href="#" data-legal="retur">Detalii</a></p><a class="btn" href="#retragere" style="margin-top:12px">Retragere din contract</a></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="view" id="view-retragere" hidden>
+    <div class="phead"><div class="wrap"><div class="crumbs"><a href="#produse">ArtDeco</a> › Retragere din contract</div><div class="ptitle"><h1>Retragere din contract (retur)</h1></div></div></div>
+  <section>
+    <div class="wrap" style="max-width:760px">
+      <div id="rtBox">
+      <p style="color:var(--muted);margin-top:0">Ai dreptul să te retragi din contract în <b>14 zile calendaristice</b> de la primirea produsului, fără să motivezi decizia. Completează formularul de mai jos și apasă <b>„Trimite declarația de retragere”</b>. Primești pe loc confirmarea, cu număr de înregistrare, data și ora. Nu trebuie să tipărești sau să trimiți vreun alt formular.</p>
+      <form id="rtForm" class="card" style="padding:22px">
+        <label>Numărul comenzii *</label><input name="order" required placeholder="ex. AD-20261207-001" autocomplete="off">
+        <label>Nume și prenume *</label><input name="nume" required autocomplete="name">
+        <label>Telefonul folosit la comandă *</label><input name="tel" required inputmode="tel" autocomplete="tel">
+        <label>Email (opțional)</label><input name="email" type="email" autocomplete="email">
+        <label class="radio" style="margin-top:14px"><input type="checkbox" name="toate" checked> Returnez <b>toate</b> produsele din comandă</label>
+        <div id="rtProd" hidden><label>Ce produse returnezi? *</label><textarea name="produse" rows="2" placeholder="numele produselor și cantitatea"></textarea></div>
+        <label>Motivul (opțional, nu este obligatoriu)</label><textarea name="motiv" rows="2"></textarea>
+        <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <button class="btn" type="submit" style="margin-top:16px;width:100%">Trimite declarația de retragere</button>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:0">După trimitere, te contactăm pentru predarea coletului. Banii îți sunt returnați în cel mult 14 zile de la data declarației. <a href="#" data-legal="retur">Politica de retur</a></p>
+      </form>
       </div>
     </div>
   </section>
@@ -328,6 +352,7 @@ form input:focus,form textarea:focus{outline:2px solid var(--blue);border-color:
         <h4>Informații</h4>
         <a href="#" data-legal="livrare">Livrare și plată</a>
         <a href="#" data-legal="retur">Retur și rambursare</a>
+        <a href="#retragere"><b>Retragere din contract (retur)</b></a>
         <a href="#" data-legal="termeni">Termeni și condiții</a>
         <a href="#" data-legal="gdpr">Politica de confidențialitate</a>
         <a href="#despre">Despre noi</a>
@@ -335,8 +360,9 @@ form input:focus,form textarea:focus{outline:2px solid var(--blue);border-color:
       </div>
       <div class="anpc">
         <h4>Protecția consumatorului</h4>
-        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener">ANPC – SAL</a>
-        <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">SOL</a>
+        <a class="sal" href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener" title="Soluționarea alternativă a litigiilor"><small>ANPC</small> SAL · Soluționarea alternativă a litigiilor</a>
+        <a href="https://anpc.ro" target="_blank" rel="noopener">ANPC – Protecția consumatorilor</a>
+        <a href="#retragere">Retragere din contract</a>
       </div>
     </div>
     <small>© <span id="yr"></span> ArtDeco. Toate drepturile rezervate.</small>
@@ -457,7 +483,7 @@ function renderNav(){
   $("#qcats").innerHTML = all.map(c=>`<button class="qcat ${state.cat===c.id&&!state.onlyFav?"on":""}" data-cat="${c.id}">${c.icon} ${c.name}</button>`).join("") +
     `<button class="qcat" data-go="despre">🎨 Lucrări la comandă</button>`;
   $("#menuList").innerHTML = all.map(c=>`<button class="mlink" data-cat="${c.id}">${c.icon} ${c.name}</button>`).join("") +
-    `<button class="mlink" data-go="despre">ℹ️ Despre noi</button><button class="mlink" data-go="despre">🎨 Lucrări la comandă</button><button class="mlink" data-go="livrare">🚚 Livrare și retur</button><button class="mlink" data-go="contact">📞 Contact</button>`;
+    `<button class="mlink" data-go="despre">ℹ️ Despre noi</button><button class="mlink" data-go="despre">🎨 Lucrări la comandă</button><button class="mlink" data-go="livrare">🚚 Livrare și retur</button><button class="mlink" data-go="contact">📞 Contact</button><button class="mlink" data-go="retragere">↩️ Retragere din contract</button>`;
   $("#fcats").innerHTML = CATS.map(c=>`<a href="#" data-cat="${c.id}">${c.name}</a>`).join("");
 }
 function renderHead(){
@@ -637,8 +663,8 @@ const LEGAL = {
   retur:() => `<h2>Retur și rambursare</h2>
     <h3>Dreptul de retragere</h3><p>Conform OUG nr. 34/2014, ai dreptul să te retragi din contract în termen de <b>14 zile calendaristice</b> de la primirea produsului, fără să fie nevoie să motivezi decizia.</p>
     <h3>Cum returnezi un produs</h3><ul>
-      <li>Ne anunți în termenul de 14 zile, telefonic sau pe WhatsApp la <b>${PHONE_TXT}</b> ori prin email la <b>contact@art-deco.ro</b>, cu numele, numărul comenzii și produsul returnat.</li>
-      <li>Trimiți produsul în cel mult 14 zile de la anunțare, în starea în care l-ai primit, nefolosit și nedeteriorat, de preferat în ambalajul original.</li>
+      <li>Ne anunți în termenul de 14 zile apăsând butonul <a href="#retragere"><b>Retragere din contract</b></a> (formular online, cu confirmare imediată). Poți să ne anunți și telefonic sau pe WhatsApp la <b>${PHONE_TXT}</b> ori prin email la <b>contact@art-deco.ro</b>, cu numele, numărul comenzii și produsul returnat. Nu îți cerem să completezi sau să tipărești vreun formular.</li>
+      <li>Trimiți produsul în cel mult 14 zile de la anunțare, nefolosit și nedeteriorat. Ambalajul original nu este obligatoriu, dar te rugăm să ambalezi produsul bine, ca să nu se deterioreze la transport.</li>
       <li>Costul transportului pentru retur este suportat de client.</li></ul>
     <h3>Rambursarea banilor</h3><ul>
       <li>Îți returnăm toate sumele plătite, inclusiv costul livrării inițiale standard, în cel mult <b>14 zile</b> de la data la care ne-ai anunțat retragerea.</li>
@@ -646,7 +672,7 @@ const LEGAL = {
       <li>Banii se returnează prin transfer bancar, în contul (IBAN) pe care ni-l comunici. Pentru comenzile plătite prin transfer, rambursarea se face în contul din care s-a plătit, dacă nu convenim altfel.</li></ul>
     <h3>Excepții</h3><p>Dreptul de retragere nu se aplică produselor realizate după specificațiile tale sau personalizate în mod clar (de exemplu un tablou după o fotografie trimisă de tine sau un glob cu numele familiei).</p>
     <h3>Produse deteriorate la transport</h3><p>Dacă produsul ajunge deteriorat, fă poze coletului și produsului și anunță-ne în 48 de ore. Îl înlocuim sau îți returnăm banii, fără costuri pentru tine.</p>
-    <p>Pentru orice nemulțumire ne poți contacta direct; poți apela și la ANPC (anpc.ro) sau la platforma europeană SOL.</p>`,
+    <p>Pentru orice nemulțumire ne poți contacta direct; te poți adresa și ANPC (anpc.ro), inclusiv prin procedura de soluționare alternativă a litigiilor (SAL): reclamatiisal.anpc.ro.</p>`,
   termeni:() => `<h2>Termeni și condiții</h2>
     <h3>1. Vânzătorul</h3><p>Site-ul ArtDeco este administrat de <b>Burlacov-Iordache A. Constantin Întreprindere Familială</b>, cu sediul în Târgoviște, Str. Al. Ioan Cuza nr. 2, bl. 2, sc. A, jud. Dâmbovița, CUI 19732210, Nr. Reg. Com. F15/564/01.07.2002, neplătitoare de TVA. Telefon: ${PHONE_TXT}, email: contact@art-deco.ro.</p>
     <h3>2. Produsele</h3><p>Produsele sunt realizate manual. Fotografiile prezintă produsul real, dar culorile pot diferi ușor în funcție de ecran, iar piesele lucrate manual pot avea mici variații. Produsele marcate „la comandă” se realizează după primirea comenzii și pot fi foarte asemănătoare, dar nu identice, cu cele din fotografii.</p>
@@ -656,7 +682,7 @@ const LEGAL = {
     <h3>6. Dreptul de retragere</h3><p>Ai dreptul să returnezi produsele în 14 zile de la primire, conform OUG nr. 34/2014. Condițiile sunt descrise în pagina <a href="#" data-legal="retur">Retur și rambursare</a>.</p>
     <h3>7. Garanție și conformitate</h3><p>Răspundem pentru conformitatea produselor conform legislației în vigoare. Dacă un produs nu corespunde descrierii sau a ajuns deteriorat, contactează-ne și găsim împreună soluția: înlocuire, reparare sau returnarea banilor.</p>
     <h3>8. Proprietate intelectuală</h3><p>Lucrările, fotografiile și textele de pe site aparțin ArtDeco și nu pot fi copiate sau folosite în scop comercial fără acordul nostru scris.</p>
-    <h3>9. Litigii</h3><p>Orice neînțelegere încercăm să o rezolvăm amiabil. Ca și consumator, te poți adresa Autorității Naționale pentru Protecția Consumatorilor (anpc.ro) sau platformei europene de soluționare online a litigiilor (SOL).</p>`,
+    <h3>9. Litigii</h3><p>Orice neînțelegere încercăm să o rezolvăm amiabil. Ca și consumator, te poți adresa Autorității Naționale pentru Protecția Consumatorilor (anpc.ro), inclusiv prin procedura de soluționare alternativă a litigiilor (SAL), la reclamatiisal.anpc.ro.</p>`,
   gdpr:() => `<h2>Politica de confidențialitate</h2>
     <h3>Cine prelucrează datele</h3><p><b>Burlacov-Iordache A. Constantin Întreprindere Familială</b>, CUI 19732210, Str. Al. Ioan Cuza nr. 2, bl. 2, sc. A, Târgoviște, jud. Dâmbovița, telefon ${PHONE_TXT}, email contact@art-deco.ro.</p>
     <h3>Ce date colectăm</h3><p>Numele, numărul de telefon, adresa de livrare și, dacă ni-l dai, adresa de email. Le primim doar când ne trimiți o comandă sau un mesaj.</p>
@@ -672,13 +698,33 @@ $("#waContact2").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bu
 $("#waContact").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bună ziua! Aș dori o lucrare la comandă de la ArtDeco.")}`;
 $("#yr").textContent = new Date().getFullYear();
 render(); renderCart();
-const VIEWS = ["produse","despre","contact","livrare"];
+
+/* ---------- retragere din contract ---------- */
+$("#rtForm").toate.onchange = e => { $("#rtProd").hidden = e.target.checked; $("#rtForm").produse.required = !e.target.checked; };
+$("#rtForm").onsubmit = async ev => {
+  ev.preventDefault();
+  const f = Object.fromEntries(new FormData(ev.target)); f.toate = !!ev.target.toate.checked;
+  const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Se trimite…";
+  try {
+    const r = await fetch("/api/withdraw", { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify(f) });
+    const res = await r.json(); if (!r.ok) throw new Error(res.error || "Declarația nu a putut fi trimisă.");
+    $("#rtBox").innerHTML = `<div class="card" style="padding:26px;text-align:center">
+      <div style="font-size:46px">✅</div><h2 style="margin-top:6px">Declarația de retragere a fost înregistrată</h2>
+      <p style="font-size:17px">Număr de înregistrare: <b>${esc(res.id)}</b><br>Data și ora: <b>${new Date(res.created).toLocaleString("ro-RO")}</b></p>
+      <pre style="text-align:left;white-space:pre-wrap;background:#F6F8FC;border-radius:10px;padding:14px;font-size:13px">${esc(res.text)}</pre>
+      <p style="color:var(--muted)">Păstrează această confirmare (o poți tipări sau salva ca PDF). Te contactăm în curând pentru predarea coletului. Pentru întrebări: ${PHONE_TXT} · contact@art-deco.ro</p>
+      <button class="btn ghost" onclick="window.print()">🖨️ Tipărește / salvează confirmarea</button></div>`;
+    window.scrollTo(0,0);
+  } catch(err) { btn.disabled = false; btn.textContent = "Trimite declarația de retragere"; toast(err.message || "Încearcă din nou sau sună-ne."); }
+};
+const VIEWS = ["produse","despre","contact","livrare","retragere"];
 function currentView(){ const h = location.hash.slice(1); return VIEWS.includes(h) ? h : "produse"; }
 function route(){
   const v = currentView();
+  if (VIEWS.includes(location.hash.slice(1)) && typeof closeAll === "function") closeAll();
   VIEWS.forEach(n => { const el = document.getElementById("view-" + n); if (el) el.hidden = n !== v; });
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === v));
-  document.title = v === "produse" ? "ArtDeco – Artă și artizanat" : `${{despre:"Despre noi",contact:"Contact",livrare:"Livrare, plată și retur"}[v]} – ArtDeco`;
+  document.title = v === "produse" ? "ArtDeco – Artă și artizanat" : `${{despre:"Despre noi",contact:"Contact",livrare:"Livrare, plată și retur",retragere:"Retragere din contract"}[v]} – ArtDeco`;
   if (!location.hash.startsWith("#produs-")) window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route); route();
