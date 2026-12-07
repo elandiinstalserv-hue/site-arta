@@ -62,8 +62,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
     }
     const conf = mailCustomer(env, { to: w.email, name: w.nume, subject: `Confirmare retragere din contract ${w.id} – ArtDeco`,
       intro: `Bună ziua, ${w.nume}! Confirmăm că am înregistrat declarația ta de retragere din contract. Te contactăm în curând pentru predarea coletului; banii îți sunt returnați în cel mult 14 zile de la data declarației.`, text });
-    waitUntil ? waitUntil(conf) : await conf;
-    return json({ ok: true, id: w.id, created: w.created, text }, 201);
+    const mail = await conf;
+    return json({ ok: true, id: w.id, created: w.created, text, mailed: !!mail.ok, mailInfo: mail.ok || mail.skipped ? undefined : `${mail.status || ""} ${mail.msg || mail.error || ""}`.trim() }, 201);
   } catch (e) { return fail(e); }
 }
 

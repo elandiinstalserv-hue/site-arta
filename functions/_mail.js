@@ -19,6 +19,8 @@ export async function mailCustomer(env, { to, name, subject, intro, text }) {
       headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify({ sender: SENDER, replyTo: REPLY, to: [{ email: to, name: name || undefined }], subject, htmlContent: html, textContent: intro + "\n\n" + text }),
     });
-    return { ok: r.ok, status: r.status };
+    let msg = "";
+    if (!r.ok) { try { const j = await r.json(); msg = String(j.message || j.code || "").slice(0, 200); } catch {} }
+    return { ok: r.ok, status: r.status, msg };
   } catch (e) { return { ok: false, error: String(e) }; }
 }
