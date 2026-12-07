@@ -90,7 +90,7 @@ h1{font-size:32px;margin:0;font-weight:800;letter-spacing:-.4px}
 .img svg,.img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .card:hover .img svg,.card:hover .img img{transform:scale(1.04)}
 .badge{position:absolute;top:10px;left:10px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:6px;letter-spacing:.3px}
-.badge.sold{background:#555}
+.badge.sold{background:#E8711A}
 .fav{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .fav.on svg path{fill:var(--terra);stroke:var(--terra)}
 .quick{position:absolute;left:10px;right:10px;bottom:10px;border:0;background:var(--blue);color:#fff;border-radius:10px;padding:11px;font-weight:700;font-size:14px;cursor:pointer;opacity:0;transform:translateY(8px);transition:.2s}
@@ -489,11 +489,11 @@ function renderGrid(){
   $("#grid").innerHTML = list.length ? list.map(p => `
     <article class="card" data-open="${p.id}">
       <div class="img">${visual(p)}
-        ${p.sold ? `<span class="badge sold">LA COMANDĂ</span>` : p.isNew ? `<span class="badge">NOU</span>` : `<span class="badge">UNICAT</span>`}
+        ${p.sold ? `<span class="badge sold">LA COMANDĂ</span>` : p.isNew ? `<span class="badge">NOU</span>` : ""}
         <button class="fav ${favs.includes(p.id)?"on":""}" data-fav="${p.id}" aria-label="Adaugă la favorite"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f1f22" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
         ${p.sold ? `<button class="quick" style="background:#555">Comandă unul similar</button>` : `<button class="quick" data-add="${p.id}">Adaugă în coș</button>`}
       </div>
-      <div class="cprice">${lei(p.price)}${p.sold?`<span class="cmd">vândut · disponibil la comandă</span>`:""}</div>
+      <div class="cprice">${lei(p.price)}${p.sold?`<span class="cmd">disponibil la comandă</span>`:""}</div>
       <div class="cname" title="${esc(p.name)}">${esc(p.name)}</div>
       <div class="cattr">${esc(p.attrs)}</div>
     </article>`).join("") :
